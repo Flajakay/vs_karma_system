@@ -169,34 +169,33 @@ public class KarmaSystemModSystem : ModSystem
     {
         int karmaChange = 0;
 
-        switch (victimKarma)
-        {
-            case EnumKarmaLevel.Divine:
-                karmaChange = -150;
-                if (killerKarma <= EnumKarmaLevel.Blue) karmaChange -= 50;
-                break;
-            case EnumKarmaLevel.White:
-                karmaChange = -100;
-                if (killerKarma <= EnumKarmaLevel.Blue) karmaChange -= 25;
-                break;
-            case EnumKarmaLevel.Blue:
-                karmaChange = -75;
-                break;
-            case EnumKarmaLevel.Green:
-                karmaChange = -50;
-                break;
-            case EnumKarmaLevel.Yellow:
-                karmaChange = 25;
-                break;
-            case EnumKarmaLevel.Red:
-                karmaChange = 50;
-                break;
-            case EnumKarmaLevel.Black:
-                karmaChange = 100;
-                if (killerKarma >= EnumKarmaLevel.Yellow) karmaChange += 25;
-                break;
-        }
-
+		switch (victimKarma)
+		{
+			case EnumKarmaLevel.Divine:
+				karmaChange = -450;  
+				if (killerKarma <= EnumKarmaLevel.Blue) karmaChange -= 150;  
+				break;
+			case EnumKarmaLevel.White:
+				karmaChange = -300; 
+				if (killerKarma <= EnumKarmaLevel.Blue) karmaChange -= 75;  
+				break;
+			case EnumKarmaLevel.Blue:
+				karmaChange = -225;  
+				break;
+			case EnumKarmaLevel.Green:
+				karmaChange = -150;  
+				break;
+			case EnumKarmaLevel.Yellow:
+				karmaChange = 25;   
+				break;
+			case EnumKarmaLevel.Red:
+				karmaChange = 50;    
+				break;
+			case EnumKarmaLevel.Black:
+				karmaChange = 100;   
+				if (killerKarma >= EnumKarmaLevel.Green) karmaChange += 25; 
+				break;
+		}
         if (karmaChange != 0)
         {
             ModifyKarma(killerUID, karmaChange);
@@ -285,19 +284,19 @@ public class KarmaSystemModSystem : ModSystem
                     .WithDescription("Установить карму игрока")
                     .WithArgs(sapi.ChatCommands.Parsers.Word("игрок"), sapi.ChatCommands.Parsers.Word("уровень"))
                     .HandleWith(OnSetKarmaCommand)
-                    .RequiresPrivilege(Privilege.controlserver)
+                    .RequiresPrivilege(Privilege.kick)
                 .EndSubCommand()
                 .BeginSubCommand("setpoints")
                     .WithDescription("Установить очки кармы игрока")
                     .WithArgs(sapi.ChatCommands.Parsers.Word("игрок"), sapi.ChatCommands.Parsers.Int("очки"))
                     .HandleWith(OnSetKarmaPointsCommand)
-                    .RequiresPrivilege(Privilege.controlserver)
+                    .RequiresPrivilege(Privilege.kick)
                 .EndSubCommand()
                 .BeginSubCommand("add")
                     .WithDescription("Добавить очки кармы игрока")
                     .WithArgs(sapi.ChatCommands.Parsers.Word("игрок"), sapi.ChatCommands.Parsers.Int("очки"))
                     .HandleWith(OnAddKarmaPointsCommand)
-                    .RequiresPrivilege(Privilege.controlserver)
+                    .RequiresPrivilege(Privilege.kick)
                 .EndSubCommand()
                 .BeginSubCommand("get")
                     .WithDescription("Получить карму игрока")
@@ -314,7 +313,7 @@ public class KarmaSystemModSystem : ModSystem
                     .WithDescription("Изменить цвет кармы")
                     .WithArgs(sapi.ChatCommands.Parsers.Word("уровень"), sapi.ChatCommands.Parsers.Word("цвет"))
                     .HandleWith(OnColorKarmaCommand)
-                    .RequiresPrivilege(Privilege.controlserver)
+                    .RequiresPrivilege(Privilege.kick)
                 .EndSubCommand()
                 .BeginSubCommand("colors")
                     .WithDescription("Показать все цвета кармы")
@@ -324,7 +323,7 @@ public class KarmaSystemModSystem : ModSystem
                 .BeginSubCommand("resetcolors")
                     .WithDescription("Сбросить цвета кармы к значениям по умолчанию")
                     .HandleWith(OnResetColorsCommand)
-                    .RequiresPrivilege(Privilege.controlserver)
+                    .RequiresPrivilege(Privilege.kick)
                 .EndSubCommand();
 
 
